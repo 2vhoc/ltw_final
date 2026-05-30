@@ -9,6 +9,7 @@ import {
 } from "@mui/material";
 import { Link, useParams } from "react-router-dom";
 import fetchModel from "../../lib/fetchModelData";
+import { API_URL } from "../../config";
 import "./styles.css";
 
 /**
@@ -75,7 +76,7 @@ function UserComments() {
             <CardMedia
               component="img"
               sx={{ width: 120, height: 120, objectFit: "cover" }}
-              image={`http://localhost:8081/images/${item.photo.file_name}`}
+              image={`${API_URL}/images/${item.photo.file_name}`}
               alt={item.photo.file_name}
             />
             <CardContent sx={{ flex: 1 }}>

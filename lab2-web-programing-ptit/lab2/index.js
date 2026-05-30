@@ -12,15 +12,21 @@ const session = require("express-session");
 const AuthRouter = require("./routes/AuthRouter");
 
 const dbLoad = require("./db/dbLoad");
+const User = require("./db/userModel");
 
 dbConnect().then(async () => {
-  console.log("Seeding database...");
-  await dbLoad();
-  console.log("Database seeded.");
+  const count = await User.countDocuments();
+  if (count === 0) {
+    console.log("Database is empty. Seeding database...");
+    await dbLoad();
+    console.log("Database seeded.");
+  } else {
+    console.log("Database already contains data. Skipping seed.");
+  }
 }).catch(console.error);
 
 app.use(cors({
-  origin: "http://localhost:3000",
+  origin: true,
   credentials: true
 }));
 app.use(express.json());

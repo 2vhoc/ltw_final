@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { AppBar, Toolbar, Typography, Checkbox, FormControlLabel, Button } from "@mui/material";
 import { useLocation } from "react-router-dom";
 import fetchModel from "../../lib/fetchModelData";
+import { API_URL } from "../../config";
 
 import "./styles.css";
 
@@ -35,7 +36,7 @@ function TopBar({ advancedMode, setAdvancedMode, loggedInUser, setLoggedInUser }
 
   const handleLogout = async () => {
     try {
-      await fetch("http://localhost:8081/admin/logout", { method: "POST", credentials: "include" });
+      await fetch(`${API_URL}/admin/logout`, { method: "POST", credentials: "include" });
       setLoggedInUser(null);
     } catch (err) {
       console.error("Logout failed", err);
@@ -49,15 +50,14 @@ function TopBar({ advancedMode, setAdvancedMode, loggedInUser, setLoggedInUser }
       formData.append("photo", e.target.files[0]);
 
       try {
-        const response = await fetch("http://localhost:8081/photos/new", {
+        const response = await fetch(`${API_URL}/photos/new`, {
           method: "POST",
           body: formData,
           credentials: "include"
         });
         if (response.ok) {
           alert("Photo uploaded successfully!");
-          // Force a reload or some state update to show the new photo
-          window.location.reload(); 
+          window.dispatchEvent(new Event("photoUploaded"));
         } else {
           alert("Failed to upload photo");
         }

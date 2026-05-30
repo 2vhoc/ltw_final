@@ -5,10 +5,12 @@
  * @param {string} url      The URL to issue the GET request.
  *
  */
+import { API_URL } from "../config";
+
 async function fetchModel(url) {
   try {
     // Gọi tới Backend Server đang khởi chạy ở cổng 8080
-    const baseURL = 'http://localhost:8081';
+    const baseURL = API_URL;
     const response = await fetch(baseURL + url, {
       credentials: "include"
     });

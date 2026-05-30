@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Typography, Card, CardMedia, CardContent, Divider, List, ListItem, ListItemText, Button, TextField } from "@mui/material";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import fetchModel from "../../lib/fetchModelData";
+import { API_URL } from "../../config";
 import "./styles.css";
 
 /**
@@ -31,6 +32,15 @@ function UserPhotos({ advancedMode, loggedInUser }) {
 
     useEffect(() => {
         fetchPhotos();
+        
+        const handlePhotoUploaded = () => {
+            fetchPhotos();
+        };
+        window.addEventListener("photoUploaded", handlePhotoUploaded);
+        
+        return () => {
+            window.removeEventListener("photoUploaded", handlePhotoUploaded);
+        };
     }, [userId]);
 
     const handleAddComment = async (photoId) => {
@@ -38,7 +48,7 @@ function UserPhotos({ advancedMode, loggedInUser }) {
         if (!commentText || commentText.trim() === "") return;
 
         try {
-            const response = await fetch(`http://localhost:8081/commentsOfPhoto/${photoId}`, {
+            const response = await fetch(`${API_URL}/commentsOfPhoto/${photoId}`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ comment: commentText }),
@@ -100,7 +110,7 @@ function UserPhotos({ advancedMode, loggedInUser }) {
                 <Card key={photo._id} style={{ marginBottom: '24px' }}>
                     <CardMedia
                         component="img"
-                        image={`http://localhost:8081/images/${photo.file_name}`}
+                        image={`${API_URL}/images/${photo.file_name}`}
                         alt={photo.file_name}
                     />
                     <CardContent>

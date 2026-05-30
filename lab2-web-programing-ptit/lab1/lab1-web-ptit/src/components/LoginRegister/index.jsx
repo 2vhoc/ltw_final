@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Typography, TextField, Button, Grid, Paper, Box } from "@mui/material";
+import { API_URL } from "../../config";
 
 const LoginRegister = ({ setLoggedInUser }) => {
   const [loginName, setLoginName] = useState("");
@@ -21,7 +22,7 @@ const LoginRegister = ({ setLoggedInUser }) => {
     e.preventDefault();
     setLoginError("");
     try {
-      const response = await fetch("http://localhost:8081/admin/login", {
+      const response = await fetch(`${API_URL}/admin/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ login_name: loginName, password }),
@@ -51,7 +52,7 @@ const LoginRegister = ({ setLoggedInUser }) => {
     }
 
     try {
-      const response = await fetch("http://localhost:8081/user", {
+      const response = await fetch(`${API_URL}/user`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
